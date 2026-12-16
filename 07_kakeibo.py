@@ -2,7 +2,7 @@ import csv
 import os
 from datetime import date
 
-FILENAME = "kaikeibo.csv"
+FILENAME = "kakeibo.csv"
 
 
 def load_records():
@@ -37,7 +37,7 @@ def save_records(records):
 
 
 def input_amount():
-    """金額を入力してもらう。失敗したら none を返す"""
+    """金額を入力してもらう。失敗したら None を返す"""
     text = input("金額(円)： ")
     try:
         amount = int(text)
@@ -53,7 +53,7 @@ def input_amount():
 
 
 def add_record(records, record_type):
-    """収入または支出を1件追加する。recod_type は 収入 か 支出"""
+    """収入または支出を1件追加する。record_type は 収入 か 支出"""
     category = input("カテゴリ(例：食費、給料)： ")
     if category == "":
         print("エラー：カテゴリが空です")
@@ -82,7 +82,7 @@ def show_records(records):
         return
 
     for i, r in enumerate(records, start=1):
-        print(f"{i}, {r['date']} {r['type']} {r['category']} {r['amount']:,}円")
+        print(f"{i}. {r['date']} {r['type']} {r['category']} {r['amount']:,}円")
 
 
 def show_summary(records):
@@ -102,12 +102,12 @@ def show_summary(records):
 
 
 def main():
-    records = load_records()  # 　起動時にファイルから読み込む
+    records = load_records()  # 起動時にファイルから読み込む
 
     print("=== 家計簿アプリ ===")
 
     while True:
-        print("\n1: 収入を追加 2: 支出を追加 3: 一覧表示 4: 集計 q： 終了")
+        print("\n1: 収入を追加 2: 支出を追加 3: 一覧表示 4: 集計 q: 終了")
         choice = input("選んで下さい: ")
 
         if choice == "1":
