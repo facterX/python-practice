@@ -1,7 +1,7 @@
-
 import random
 
-HANDS = {"1": "グー","2": "チョキ", "3": "パー"}
+HANDS = {"1": "グー", "2": "チョキ", "3": "パー"}
+
 
 def judge(player, computer):
     """勝敗を判定する。win / lose / draw を返す"""
@@ -9,12 +9,15 @@ def judge(player, computer):
         return "draw"
 
     # プレイヤーが勝つ組み合わせ
-    if (player == "グー" and computer == "チョキ") or \
-        (player == "チョキ" and computer == "パー") or \
-        (player == "パー" and computer == "グー"):
+    if (
+        (player == "グー" and computer == "チョキ")
+        or (player == "チョキ" and computer == "パー")
+        or (player == "パー" and computer == "グー")
+    ):
         return "win"
 
     return "lose"
+
 
 def main():
     print("=== じゃんけんゲーム ===")
@@ -37,7 +40,7 @@ def main():
         player = HANDS[choice]
 
         computer = random.choice(list(HANDS.values()))
-	
+
         print(f"あなた： {player} / コンピュータ： {computer}")
 
         result = judge(player, computer)
@@ -57,5 +60,5 @@ def main():
     print("\n--- 結果 ---")
     print(f"{win}勝 {lose}敗 {draw}分け")
 
-main()
 
+main()

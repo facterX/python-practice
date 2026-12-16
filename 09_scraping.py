@@ -3,6 +3,7 @@ from bs4 import BeautifulSoup
 
 BASE_URL = "https://quotes.toscrape.com/"
 
+
 def fetch_html(url):
     """URLのHTMLを取得して返す。失敗したら None を返す"""
     try:
@@ -13,6 +14,7 @@ def fetch_html(url):
         return None
 
     return response.text
+
 
 def parse_quotes(html):
     """HTMLから名言を取り出して、辞書のリストで返す"""
@@ -28,6 +30,7 @@ def parse_quotes(html):
 
     return quotes
 
+
 def show_quotes(quotes):
     if len(quotes) == 0:
         print("名言が見つかりませんでした")
@@ -37,6 +40,7 @@ def show_quotes(quotes):
         print(f"\n{i}, {q['text']}")
         print(f"   - {q['author']}")
         print(f"  タグ: {', '.join(q['tags'])}")
+
 
 def input_page():
     """ページ番号を入力してもらう。失敗したら None を返す"""
@@ -48,6 +52,7 @@ def input_page():
         return None
 
     return page
+
 
 def main():
     print("=== 名言スクレイピングツール ===")
@@ -69,5 +74,6 @@ def main():
 
         quotes = parse_quotes(html)
         show_quotes(quotes)
+
 
 main()

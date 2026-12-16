@@ -4,24 +4,28 @@ from datetime import date
 
 FILENAME = "kaikeibo.csv"
 
+
 def load_records():
     """CSVファイルから記録を読み込んでリストで返す"""
     records = []
 
     if not os.path.exists(FILENAME):
-        return records # ファイルがなければ空のリスト
+        return records  # ファイルがなければ空のリスト
 
     with open(FILENAME, "r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
         for row in reader:
-            records.append({
-                "date": row["date"],
-                "type": row["type"],
-                "category": row["category"],
-                "amount": int(row["amount"]),
-            })
+            records.append(
+                {
+                    "date": row["date"],
+                    "type": row["type"],
+                    "category": row["category"],
+                    "amount": int(row["amount"]),
+                }
+            )
 
     return records
+
 
 def save_records(records):
     """記録のリストをCSVファイルに保存する"""
@@ -41,14 +45,15 @@ def input_amount():
         print("エラー：整数を入力して下さい")
         return None
 
-    if amount <=0:
+    if amount <= 0:
         print("エラー：1以上の金額を入力して下さい")
         return None
 
     return amount
 
+
 def add_record(records, record_type):
-    """収入または支出を1件追加する。recod_type は 収入 か 支出 """
+    """収入または支出を1件追加する。recod_type は 収入 か 支出"""
     category = input("カテゴリ(例：食費、給料)： ")
     if category == "":
         print("エラー：カテゴリが空です")
@@ -58,14 +63,17 @@ def add_record(records, record_type):
     if amount is None:
         return
 
-    records.append({
-        "date": date.today().isoformat(),
-        "type": record_type,
-        "category": category,
-        "amount": amount,
-    })
+    records.append(
+        {
+            "date": date.today().isoformat(),
+            "type": record_type,
+            "category": category,
+            "amount": amount,
+        }
+    )
     save_records(records)
     print(f"{record_type}を記録しました：{category} {amount:,}円")
+
 
 def show_records(records):
     print("\n--- 記録一覧 ----")
@@ -75,6 +83,7 @@ def show_records(records):
 
     for i, r in enumerate(records, start=1):
         print(f"{i}, {r['date']} {r['type']} {r['category']} {r['amount']:,}円")
+
 
 def show_summary(records):
     income = 0
@@ -91,8 +100,9 @@ def show_summary(records):
     print(f"支出合計： {expense:,}円")
     print(f"残高　　： {income - expense:,}円")
 
+
 def main():
-    records = load_records()    #　起動時にファイルから読み込む
+    records = load_records()  # 　起動時にファイルから読み込む
 
     print("=== 家計簿アプリ ===")
 
@@ -113,5 +123,6 @@ def main():
             break
         else:
             print("エラー：1、2、3、4、q のどれかを入力して下さい")
+
 
 main()

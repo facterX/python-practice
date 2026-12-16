@@ -2,12 +2,12 @@ import secrets
 import string
 
 LOWER = string.ascii_lowercase
-UPPER = string.ascii_uppercase 
+UPPER = string.ascii_uppercase
 DIGITS = string.digits
 SYMBOLS = "!@#$%&*?-_"
 
-def input_length():
 
+def input_length():
     """パスワードの長さを入力してもらう。失敗したら None を返す"""
     text = input("パスワードの長さ(8~64):  ")
     try:
@@ -16,16 +16,18 @@ def input_length():
         print("エラー：整数を入力してください。")
         return None
 
-    if length <8 or length > 64:
+    if length < 8 or length > 64:
         print("エラー： 8 〜 64 の範囲で入力して下さい")
         return None
-        
+
     return length
+
 
 def ask_yes_no(question):
     """y / n で答える質問。y なら True、それ以外は Flase を返す"""
     answer = input(f"{question} (y/n): ")
     return answer.lower() == "y"
+
 
 def generate_password(length, use_upper, use_digits, use_symbols):
     """条件に合うパスワードを作って返す"""
@@ -43,6 +45,7 @@ def generate_password(length, use_upper, use_digits, use_symbols):
 
     return password
 
+
 def main():
     print("=== パスワード生成ツール ===")
 
@@ -51,7 +54,7 @@ def main():
         if input("> ") == "q":
             print("終了します")
             break
-        
+
         length = input_length()
         if length is None:
             continue
@@ -63,5 +66,6 @@ def main():
         password = generate_password(length, use_upper, use_digits, use_symbols)
 
         print(f"\n生成されたパスワード： {password}")
+
 
 main()

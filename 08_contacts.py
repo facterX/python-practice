@@ -3,10 +3,11 @@ import os
 
 FILENAME = "contacts.json"
 
+
 def load_contacts():
     """JSONファイルから連絡先を読み込んで辞書で返す"""
     if not os.path.exists(FILENAME):
-        return {} # ファイルがなければ空の辞書
+        return {}  # ファイルがなければ空の辞書
 
     try:
         with open(FILENAME, "r", encoding="utf-8") as f:
@@ -15,10 +16,12 @@ def load_contacts():
         print("ファイルが壊れているため、カラの状態で開始します")
         return {}
 
+
 def save_contacts(contacts):
     """連絡先の辞書をJSONファイルに保存する"""
     with open(FILENAME, "w", encoding="utf-8") as f:
         json.dump(contacts, f, ensure_ascii=False, indent=2)
+
 
 def add_contact(contacts):
     name = input("名前： ").strip()
@@ -37,6 +40,7 @@ def add_contact(contacts):
     save_contacts(contacts)
     print(f"「{name}」を登録しました")
 
+
 def show_contacts(contacts):
     print("\n--- 連絡先一覧 ---")
     if len(contacts) == 0:
@@ -46,6 +50,7 @@ def show_contacts(contacts):
     for name in sorted(contacts):
         info = contacts[name]
         print(f"{name} 電話： {info['phone']} メール：{info['email']}")
+
 
 def search_contacts(contacts):
     keyword = input("検索する名前(一部でもOK)： ").strip()
@@ -62,6 +67,7 @@ def search_contacts(contacts):
     if not found:
         print("見つかりませんでした")
 
+
 def delete_contact(contacts):
     name = input("削除する名前： ").strip()
 
@@ -73,12 +79,13 @@ def delete_contact(contacts):
     save_contacts(contacts)
     print(f"「{name}」を削除しました")
 
+
 def main():
     contacts = load_contacts()
 
     while True:
         print("\n1: 追加  2: 一覧  3: 検索  4: 削除  q: 終了")
-        choice = input ("選んで下さい： ")
+        choice = input("選んで下さい： ")
 
         if choice == "1":
             add_contact(contacts)
@@ -88,10 +95,11 @@ def main():
             search_contacts(contacts)
         elif choice == "4":
             delete_contact(contacts)
-        elif choice =="q":
+        elif choice == "q":
             print("終了します")
             break
         else:
             print("エラー：1、2、3、3、q のどれかを入力して下さい")
+
 
 main()

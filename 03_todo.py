@@ -7,6 +7,7 @@ def show_tasks(tasks):
     for i, task in enumerate(tasks, start=1):
         print(f"{i}. {task}")
 
+
 def add_task(tasks):
     task = input("追加するタスクを入力してください: ")
     if task == "":
@@ -15,12 +16,13 @@ def add_task(tasks):
     tasks.append(task)
     print(f"タスク '{task}' を追加しました。")
 
+
 def delete_task(tasks):
-    #show_tasks(tasks)
+    # show_tasks(tasks)
     if len(tasks) == 0:
-        print ("削除するタスクがありません")
+        print("削除するタスクがありません")
         return
-    
+
     show_tasks(tasks)
     text = input("削除する番号: ")
 
@@ -37,8 +39,9 @@ def delete_task(tasks):
     removed = tasks.pop(number - 1)
     print(f"「{removed}」 を削除しました。")
 
+
 def main():
-    tasks = []      #タスクを入れるリスト
+    tasks = []  # タスクを入れるリスト
     print("\n--- ToDoリスト ---")
 
     while True:
@@ -56,5 +59,6 @@ def main():
             break
         else:
             print("エラー：無効な選択です。1、2、3、またはqを入力してください。")
+
 
 main()
