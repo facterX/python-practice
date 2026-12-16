@@ -52,44 +52,92 @@ SCENES = {
     },
 }
 
-def show_status(player):
-    items = ", ".join(player["items"]) if player["items"] else "なし"
-    print(f"\n[HP {player['hp']}/{player['max_hp']}  攻撃力 {player['attack']}  持ち物: {items}]")
+class Player:
+    def __init__(self, name, hp, attack):
+        self.name = name
+        self.hp = hp
+        self.max_hp = hp
+        self.attack = attack
+        self.items = []
+
+    def is_alive(self):
+        return self.hp > 0
+
+    def take_damage(self, amount):
+        damage = max(0, amount)
+        self.hp = max(0, self.hp - damage)
+        return damage
+
+    def heal(self, amount):
+        self.hp = min(self.max_hp, self.hp + amount)
+
+    def attack_enemy(self, enemy):
+        raw_damage = max(1, random.randint(self.attack - 2, self.attack + 2))
+        return enemy.take_damage(raw_damage)
+
+    def use_item(self, item_name):
+        if item_name not in self.items:
+            return False
+        if item_name == "薬草":
+            self.items.remove(item_name)
+            self.heal(30)
+            return True
+        return False
+
+    def show_status(self):
+        items = ", ".join(self.items) if self.items else "なし"
+        print(
+            f"\n[{self.name}  HP {self.hp}/{self.max_hp}  攻撃力 {self.attack}  持ち物: {items}]"
+        )
+
+class Enemy:
+    def __init__(self, name, hp, attack):
+        self.name = name
+        self.hp = hp
+        self.max_hp = hp
+        self.attack = attack
+
+    def is_alive(self):
+        return self.hp > 0
+
+    def take_damage(self, amount):
+        damage = max(0, amount)
+        self.hp = max(0, self.hp - damage)
+        return damage
+
+    def attack_player(self, player):
+        raw_damage = max(1, random.randint(self.attack - 2, self.attack + 2))
+        return player.take_damage(raw_damage)
 
 
 def battle(player, enemy):
     """戦闘を行う。勝ったら True、負けたら False を返す"""
-    enemy_hp = enemy["hp"]
-    print(f"\n{enemy['name']}があらわれた！")
+    print(f"\n{enemy.name}があらわれた！")
 
     while True:
-        print(f"\nあなた HP {player['hp']}  /  {enemy['name']} HP {enemy_hp}")
+        print(f"\n{player.name} HP {player.hp}  /  {enemy.name} HP {enemy.hp}")
         print("1: 攻撃  2: 薬草を使う")
         choice = input("選んで下さい： ")
 
         if choice == "1":
-            damage = random.randint(player["attack"] - 2, player["attack"] * 2)
-            enemy_hp -= damage
-            print(f"{enemy['name']}に {damage} のダメージ！")
-            if enemy_hp <= 0:
-                print(f"{enemy['name']}を倒した!")
+            damage = player.attack_enemy(enemy)
+            print(f"{enemy.name}に {damage} のダメージ！")
+            if not enemy.is_alive():
+                print(f"{enemy.name}を倒した!")
                 return True
         elif choice == "2":
-            if "薬草" not in player["items"]:
+            if not player.use_item("薬草"):
                 print("薬草を持っていない！")
                 continue
-            player["items"].remove("薬草")
-            player["hp"] = min(player["max_hp"], player["hp"] + 30)
             print("薬草を使った。HPが回復した!")
         else:
             print("エラー:1 か 2 を入力して下さい")
             continue
 
         # 敵のターン
-        damage = random.randint(enemy["attack"] - 2, enemy["attack"] + 2)
-        player["hp"] -= damage
-        print(f"{enemy['name']}の攻撃!あなたは {damage} のダメージを受けた")
-        if player["hp"] <= 0:
+        damage = enemy.attack_player(player)
+        print(f"{enemy.name}の攻撃!{player.name}は {damage} のダメージを受けた")
+        if not player.is_alive():
             return False
 
 def run_event(player, event):
@@ -97,18 +145,19 @@ def run_event(player, event):
     kind, value = event
 
     if kind == "item":
-        player["items"].append(value)
+        player.items.append(value)
         print(f" 「{value}」を手に入れた！")
     elif kind == "weapon":
-        player["attack"] += value
+        player.attack += value
         print(f"攻撃力が {value} 上がった！")
     elif kind == "battle":
-        return battle(player, value)
+        enemy = Enemy(value["name"], value["hp"], value["attack"])
+        return battle(player, enemy)
 
     return True
 
 def main():
-    player = {"hp": 50, "max_hp":50, "attack": 8, "items": []}
+    player = Player("勇者", 50, 8)  
     done = set()    # 実行済みのイベントがある場面
     current = "start"
 
@@ -118,11 +167,11 @@ def main():
         scene = SCENES[current]
         print(f"\n{scene['text']}")
 
-        # イベントは、その場面で1回だけ怒る
+        # イベントは、その場面で1回だけ起こる
         if "event" in scene and current not in done:
             survived = run_event(player, scene["event"])
             if not survived:
-                print("\nあなたは倒れてしまった...  GAME OVER")
+                print(f"\n{player.name}は倒れてしまった...  GAME OVER")
                 break
             done.add(current)
 
@@ -130,7 +179,7 @@ def main():
             print("\nTHE END   遊んでくれてありがとう")
             break
 
-        show_status(player)
+        player.show_status()
         choices = scene["choices"]
         for key, (label, _) in choices.items():
             print(f"{key}: {label}")
@@ -140,6 +189,7 @@ def main():
             print("エラー：メニューの番号を入力して下さい")
             continue
 
-        label, current = choices[choice]
+        _, current = choices[choice]
 
-main()
+if __name__ == "__main__":
+    main()
