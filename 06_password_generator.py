@@ -24,7 +24,7 @@ def input_length():
 
 
 def ask_yes_no(question):
-    """y / n で答える質問。y なら True、それ以外は Flase を返す"""
+    """y / n で答える質問。y なら True、それ以外は False を返す"""
     answer = input(f"{question} (y/n): ")
     return answer.lower() == "y"
 
@@ -33,7 +33,7 @@ def generate_password(length, use_upper, use_digits, use_symbols):
     """条件に合うパスワードを作って返す"""
     chars = LOWER
     if use_upper:
-        chars = UPPER
+        chars += UPPER
     if use_digits:
         chars += DIGITS
     if use_symbols:
