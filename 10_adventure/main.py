@@ -1,6 +1,7 @@
 from scenes import SCENES
 from characters import Player, Enemy
 
+
 def battle(player, enemy):
     """戦闘を行う。勝ったら True、負けたら False を返す"""
     print(f"\n{enemy.name}があらわれた！")
@@ -8,7 +9,7 @@ def battle(player, enemy):
     while True:
         print(f"\n{player.name} HP {player.hp}  /  {enemy.name} HP {enemy.hp}")
         print("1: 攻撃  2: 薬草を使う")
-        choice = input("選んで下さい： ")
+        choice = input("選んで下さい: ")
 
         if choice == "1":
             damage = player.attack_target(enemy)
@@ -31,6 +32,7 @@ def battle(player, enemy):
         if not player.is_alive():
             return False
 
+
 def run_event(player, event):
     """イベントを実行する。プレイヤーが生き残れば True を返す"""
     kind, value = event
@@ -47,9 +49,10 @@ def run_event(player, event):
 
     return True
 
+
 def main():
-    player = Player("勇者", 50, 8)  
-    done = set()    # 実行済みのイベントがある場面
+    player = Player("勇者", 50, 8)
+    done = set()  # 実行済みのイベントがある場面
     current = "start"
 
     print("=== 森の冒険 ===")
@@ -86,6 +89,7 @@ def main():
             continue
 
         _, current = choices[choice]
+
 
 if __name__ == "__main__":
     main()

@@ -29,7 +29,7 @@ SCENES = {
         "text": "奥の部屋に宝箱があった。中には銀の剣が入っている！",
         "text_after": "奥の部屋に、空になった宝箱が置かれている。",
         "event": ("weapon", 7),
-        "choices":  {
+        "choices": {
             "1": ("森の入口へ戻る", "start"),
         },
     },
@@ -43,7 +43,7 @@ SCENES = {
     "throne": {
         "text": "玉座の間で、ドラゴンが目を覚ました！",
         "text_after": "玉座の間は静まり返っている。ドラゴンの姿はもうない。",
-        "event": ("battle",{"name": "ドラゴン", "hp": 50, "attack": 10}),
+        "event": ("battle", {"name": "ドラゴン", "hp": 50, "attack": 10}),
         "choices": {
             "1": ("宝物に手を伸ばす", "ending"),
         },
