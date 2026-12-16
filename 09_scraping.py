@@ -9,8 +9,8 @@ def fetch_html(url):
     try:
         response = requests.get(url, timeout=10)
         response.raise_for_status()
-    except requests.RequestExceptiuon as e:
-        print(f"エラー：ページを取得できませんでした({e})")
+    except requests.RequestException as e:
+        print(f"エラー:ページを取得できませんでした({e})")
         return None
 
     return response.text
@@ -22,8 +22,14 @@ def parse_quotes(html):
     quotes = []
 
     for block in soup.select("div.quote"):
-        text = block.select_one("span.text").get_text()
-        author = block.select_one("small.author").get_text()
+        text_tag = block.select_one("span.text")
+        author_tag = block.select_one("small.author")
+
+        if text_tag is None or author_tag is None:
+            continue  # 形が想定と違うブロックは飛ばす
+
+        text = text_tag.get_text()
+        author = author_tag.get_text()
         tags = [a.get_text() for a in block.select("a.tag")]
 
         quotes.append({"text": text, "author": author, "tags": tags})
@@ -37,9 +43,9 @@ def show_quotes(quotes):
         return
 
     for i, q in enumerate(quotes, start=1):
-        print(f"\n{i}, {q['text']}")
+        print(f"\n{i}. {q['text']}")
         print(f"   - {q['author']}")
-        print(f"  タグ: {', '.join(q['tags'])}")
+        print(f"   タグ: {', '.join(q['tags'])}")
 
 
 def input_page():
@@ -48,7 +54,10 @@ def input_page():
     try:
         page = int(text)
     except ValueError:
-        print("エラー：1~10の範囲で入力して下さい")
+        print("エラー:1~10の範囲で整数を入力して下さい")
+        return None
+    if page < 1 or page > 10:
+        print("エラー:1~10の範囲で整数を入力して下さい")
         return None
 
     return page

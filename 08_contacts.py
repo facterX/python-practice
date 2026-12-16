@@ -12,7 +12,7 @@ def load_contacts():
     try:
         with open(FILENAME, "r", encoding="utf-8") as f:
             return json.load(f)
-    except json.jSONDecodeError:
+    except json.JSONDecodeError:
         print("ファイルが壊れているため、カラの状態で開始します")
         return {}
 
@@ -24,17 +24,17 @@ def save_contacts(contacts):
 
 
 def add_contact(contacts):
-    name = input("名前： ").strip()
+    name = input("名前: ").strip()
     if name == "":
         print("エラー:名前が空です")
         return
 
     if name in contacts:
-        print(f"エラー：「{name}」はすでに登録されています")
+        print(f"エラー:「{name}」はすでに登録されています")
         return
 
-    phone = input("電話番号： ").strip()
-    email = input("メールアドレス(なければEnter)： ").strip()
+    phone = input("電話番号: ").strip()
+    email = input("メールアドレス(なければEnter): ").strip()
 
     contacts[name] = {"phone": phone, "email": email}
     save_contacts(contacts)
@@ -49,19 +49,19 @@ def show_contacts(contacts):
 
     for name in sorted(contacts):
         info = contacts[name]
-        print(f"{name} 電話： {info['phone']} メール：{info['email']}")
+        print(f"{name} 電話: {info['phone']} メール:{info['email']}")
 
 
 def search_contacts(contacts):
-    keyword = input("検索する名前(一部でもOK)： ").strip()
+    keyword = input("検索する名前(一部でもOK): ").strip()
     if keyword == "":
-        print("エラー：検索ワードが空です")
+        print("エラー:検索ワードが空です")
         return
 
     found = False
     for name, info in contacts.items():
         if keyword in name:
-            print(f"{name} 電話：{info['phone']} メール： {info['email']}")
+            print(f"{name} 電話:{info['phone']} メール: {info['email']}")
             found = True
 
     if not found:
@@ -69,10 +69,10 @@ def search_contacts(contacts):
 
 
 def delete_contact(contacts):
-    name = input("削除する名前： ").strip()
+    name = input("削除する名前: ").strip()
 
     if name not in contacts:
-        print("エラー：「{name}」は登録されていません")
+        print(f"エラー:「{name}」は登録されていません")
         return
 
     del contacts[name]
@@ -83,9 +83,11 @@ def delete_contact(contacts):
 def main():
     contacts = load_contacts()
 
+    print("=== 連絡先管理システム ===")
+
     while True:
         print("\n1: 追加  2: 一覧  3: 検索  4: 削除  q: 終了")
-        choice = input("選んで下さい： ")
+        choice = input("選んで下さい: ")
 
         if choice == "1":
             add_contact(contacts)
@@ -99,7 +101,7 @@ def main():
             print("終了します")
             break
         else:
-            print("エラー：1、2、3、3、q のどれかを入力して下さい")
+            print("エラー:1、2、3、4、q のどれかを入力して下さい")
 
 
 main()
