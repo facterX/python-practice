@@ -1,5 +1,5 @@
+from characters import Enemy, Player
 from scenes import SCENES
-from characters import Player, Enemy
 
 
 def battle(player, enemy):
