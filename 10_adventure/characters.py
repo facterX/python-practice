@@ -1,12 +1,16 @@
 import random
+from dataclasses import dataclass, field
 
 
+@dataclass
 class Character:
-    def __init__(self, name: str, hp: int, attack: int) -> None:
-        self.name = name
-        self.hp = hp
-        self.max_hp = hp
-        self.attack = attack
+    name: str
+    hp: int
+    attack: int
+    max_hp: int = field(init=False)
+
+    def __post_init__(self) -> None:
+        self.max_hp = self.hp
 
     def is_alive(self) -> bool:
         return self.hp > 0
@@ -21,10 +25,9 @@ class Character:
         return target.take_damage(raw_damage)
 
 
+@dataclass
 class Player(Character):
-    def __init__(self, name: str, hp: int, attack: int) -> None:
-        super().__init__(name, hp, attack)  # 親の __init__ を呼ぶ
-        self.items: list[str] = []  # Player だけの属性
+    items: list[str] = field(default_factory=list)
 
     def heal(self, amount: int) -> None:
         self.hp = min(self.max_hp, self.hp + amount)
